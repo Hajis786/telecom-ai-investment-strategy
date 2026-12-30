@@ -1,0 +1,45 @@
+Total Investment = SUM(FinancialData[Investment])
+
+Net Benefit = SUM(FinancialData[NetCashFlow])
+
+Gross Savings = SUM(FinancialData[GrossSavings])
+
+Fixed Expenses = SUM(FinancialData[FixedCosts])
+
+ROI = DIVIDE([Net Benefit], [Total Investment] + [Fixed Expenses])
+
+NPV =
+SUMX(
+    FinancialData,
+    DIVIDE(
+        FinancialData[NetCashFlow],
+        POWER(1 + FinancialData[DiscountRate], FinancialData[Period])
+    )
+)
+
+Cumulative Cash Flow =
+VAR CurrentYear = MAX(FinancialData[Year])
+RETURN
+    CALCULATE(
+        [Net Benefit],
+        FILTER(
+            ALL(FinancialData[Year], FinancialData[Fiscal Year]),
+            FinancialData[Year] <= CurrentYear
+        )
+    )
+
+Critical Risks = CALCULATE(COUNTROWS(RiskData), RiskData[Rating] = "Critical")
+
+High Risks = CALCULATE(COUNTROWS(RiskData), RiskData[Rating] = "High")
+
+NPV by Automation =
+CALCULATE(SUM(SensitivityData[ScenarioNPV]), SensitivityData[AICost] = 1.5)
+
+NPV by AI Cost =
+CALCULATE(SUM(SensitivityData[ScenarioNPV]), SensitivityData[AutomationRate] = 0.3)
+
+Break-even Automation =
+CALCULATE(MAX(BreakEvenData[ThresholdValue]), BreakEvenData[Threshold] = "Automation")
+
+Break-even AI Cost =
+CALCULATE(MAX(BreakEvenData[ThresholdValue]), BreakEvenData[Threshold] = "AI cost")

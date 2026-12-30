@@ -6,6 +6,8 @@ Should T-Mobile put another $100M into AI customer care from 2027 to 2029?
 
 > Hypothetical case study using public data. Not affiliated with or endorsed by T-Mobile. Volume, unit cost, automation and savings inputs are assumptions.
 
+![Recommendation](images/recommendation.png)
+
 **Business problem**
 
 T-Mobile already uses AI in customer care at scale. The question is what another $100M adds beyond the current plan.
@@ -33,6 +35,9 @@ The model lists 20 public sources, including SEC filings, investor transcripts, 
 - Automation must reach 26.5% to break even. The base case assumes 30%.
 - If 11.7% of the savings would happen anyway, NPV is zero.
 
+![Cash flow](images/cash_flow.png)
+![Sensitivity](images/sensitivity.png)
+
 **Power BI dashboard**
 
 Two pages: Investment Performance and Risk and Sensitivity. A scenario selector updates the investment, NPV, ROI, net benefit and cash flow visuals. The results match the Excel model in all four scenarios.
@@ -54,3 +59,13 @@ No internal T-Mobile data. Pre-tax. Leaves out severance, transition costs, infl
 **Tools**
 
 Excel, Power BI, PowerPoint, Word
+
+**Files**
+
+| Folder | Contents |
+|---|---|
+| `01` to `03` | Source lists with links |
+| `04_Financial_Model` | Excel model |
+| `05_PowerBI` | DAX measures and color theme |
+| `06_Executive_Presentation` | 14-slide deck |
+| `07_Executive_Memo` | Two-page memo |

@@ -1,0 +1,23 @@
+name: Unpack project files
+on:
+  push:
+    paths:
+      - .github/workflows/unpack.yml
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and commit
+        run: |
+          unzip -o GitHub_Upload.zip
+          sed -i -E 's/^#+ (.*)$/**\1**/' README.md */SOURCES.md
+          git rm -q --cached GitHub_Upload.zip
+          rm GitHub_Upload.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add project files"
+          git push
